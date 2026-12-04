@@ -23,7 +23,12 @@ namespace WeatherDashboard.Controllers
 
             var apiKey = _config["WeatherSettings:ApiKey"];
 
-            var url = $"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={apiKey}&units=metric&lang=tr";
+            if (string.IsNullOrWhiteSpace(apiKey))
+            {
+                return StatusCode(500, "API anahtarı yapılandırılmamış");
+            }
+
+            var url = $"https://api.openweathermap.org/data/2.5/weather?q={Uri.EscapeDataString(city)}&appid={apiKey}&units=metric&lang=tr";
 
             using var client = new HttpClient();
 

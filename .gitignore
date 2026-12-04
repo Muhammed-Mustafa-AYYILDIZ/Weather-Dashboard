@@ -366,3 +366,9 @@ FodyWeavers.xsd
 appsettings.json
 appsettings.*.json
 !appsettings.Development.json
+# Local secrets (Cloudflare Wrangler) & IDE
+.dev.vars
+.env
+.env.*
+.idea/
+.wrangler/

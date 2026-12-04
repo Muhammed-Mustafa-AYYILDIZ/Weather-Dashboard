@@ -127,6 +127,23 @@ Projeyi kendi bilgisayarınızda (.NET 9 ile) çalıştırmak isterseniz:
    ```
    *(or `https://localhost:7047`)*
 
+### ☁️ Cloudflare Deployment (API key as a secret)
+
+The API key is **never** stored in the repository. The Worker reads it from the `OPENWEATHER_API_KEY` secret:
+
+```bash
+npx wrangler secret put OPENWEATHER_API_KEY   # paste your key when prompted
+npx wrangler deploy
+```
+
+For local Worker development, create a git-ignored `.dev.vars` file in the repo root:
+
+```text
+OPENWEATHER_API_KEY=YOUR_OPENWEATHERMAP_API_KEY_HERE
+```
+
+> ⚠️ `appsettings.json` and `.dev.vars` are listed in `.gitignore`. Never commit API keys.
+
 ---
 
 ## ⌨️ Keyboard Shortcuts
